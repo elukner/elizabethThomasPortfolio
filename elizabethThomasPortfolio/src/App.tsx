@@ -2,9 +2,10 @@ import React from 'react';
 
 const skills = {
   'Core Certifications': ['CompTIA Project+'],
-  'Programming Languages': ['TypeScript', 'JavaScript', 'Python', 'C#', 'Java', 'SQL'],
+  'Programming Languages': ['TypeScript', 'JavaScript', 'Python', 'C#', 'Java', 'C++', 'C', 'PHP', 'SQL'],
   'Frameworks & Libraries': ['React', 'FastAPI', 'Tailwind CSS', 'Selenium WebDriver'],
   'Tools & Infrastructure': ['Git / GitHub', 'Jenkins CI/CD', 'Azure DevOps', 'Supabase / PostgreSQL', 'Render / AWS'],
+  'Databases': ['PostgreSQL', 'MySQL', 'MS SQL Server'],
 };
 
 const projects = [
@@ -14,7 +15,8 @@ const projects = [
     description:
       'Engineered a scalable frontend with React, TypeScript, and Tailwind CSS featuring secure client-side routing. Architected a REST API using Python and FastAPI, integrating the OpenAI API to automate extraction and analysis of professional qualifications from uploaded resumes. Deployed on Render with a Supabase PostgreSQL backend.',
     tech: ['React', 'TypeScript', 'FastAPI', 'OpenAI API', 'Supabase', 'Render'],
-    href: 'https://github.com/elukner',
+    href: 'https://jobsyncai.dev/',
+    liveUrl: 'https://jobsyncai.dev/',
   },
   {
     title: 'California Housing Predictive Model',
@@ -22,7 +24,7 @@ const projects = [
     description:
       'Developed a machine learning application in Python using Scikit-learn and Pandas to predict housing prices with Linear Regression models. Built an interactive GUI and visualization dashboard in Jupyter Notebooks for real-time price estimation based on user-inputted property metrics.',
     tech: ['Python', 'Scikit-learn', 'Pandas', 'Jupyter', 'Linear Regression'],
-    href: 'https://github.com/elukner',
+    href: 'https://github.com/elukner/PredictiveModelingForHousing',
   },
   {
     title: 'Tank Wars Game',
@@ -30,7 +32,7 @@ const projects = [
     description:
       'Designed and implemented a complete MVC software framework in C# within a pair-programming environment. Built real-time network communication using custom TCP sockets and JSON serialization to synchronize game states between client and server architectures.',
     tech: ['C#', 'TCP Sockets', 'JSON', 'MVC Pattern', '.NET'],
-    href: 'https://github.com/elukner',
+    href: 'https://github.com/elukner/TankWars',
   },
 ];
 
@@ -124,7 +126,7 @@ export default function App() {
       {/* ── SKILLS ── */}
       <section id="skills" className="max-w-5xl mx-auto px-6 py-24">
         <SectionLabel>Technical Skills &amp; Certifications</SectionLabel>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 mt-10">
           {Object.entries(skills).map(([category, items]) => (
             <div
               key={category}
@@ -227,9 +229,10 @@ interface ProjectCardProps {
   description: string;
   tech: string[];
   href: string;
+  liveUrl?: string;
 }
 
-function ProjectCard({ title, tagline, description, tech, href }: ProjectCardProps) {
+function ProjectCard({ title, tagline, description, tech, href, liveUrl }: ProjectCardProps) {
   return (
     <div className="group relative flex flex-col rounded-2xl border border-white/5 bg-white/[0.03] p-6 hover:border-violet-500/40 hover:bg-white/[0.05] transition-all duration-300 overflow-hidden">
       {/* hover glow */}
@@ -261,26 +264,39 @@ function ProjectCard({ title, tagline, description, tech, href }: ProjectCardPro
         ))}
       </div>
 
-      <a
-        href={href}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-gray-400 hover:text-violet-300 transition-colors duration-200"
-      >
-        View Repository
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-3.5 w-3.5"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+      <div className="mt-5 flex items-center gap-4">
+        {liveUrl && (
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30 hover:bg-violet-500/25 transition-colors duration-200"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Live Demo
+          </a>
+        )}
+        <a
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-400 hover:text-violet-300 transition-colors duration-200"
         >
-          <path d="M7 17L17 7M7 7h10v10" />
-        </svg>
-      </a>
+          {liveUrl ? 'Repository' : 'View Repository'}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-3.5 w-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M7 17L17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </div>
     </div>
   );
 }
